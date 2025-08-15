@@ -1,0 +1,108 @@
+class Bank:
+ b_name = 'Sbi' 
+ifsc = 'SBIN006545'
+ manager = 'Smith' 
+branches = [] 
+# List to store branches
+ def __init__(self, name, age, accno, pin) -> None: 
+self.name = name 
+self.age = age 
+self.accno = accno 
+self.pin = pin 
+self.balance = 0 
+self.retry_count = 0 
+# Track failed pin attempts 
+def __str__(self) -> str: 
+return f'{self.name}' 
+@classmethod 
+def add_branch(cls, branch): 
+print(f'Adding branch: {branch}') 
+cls.branches.append(branch) 
+def user_info(self): 
+print('----- User info -------') 
+if self.retry_count >= 3: 
+print("Too many wrong attempts. Please try again after some time.") time.sleep(5) 
+# Wait for 5 seconds before allowing retries self.retry_count = 0 
+# Reset the retry count return self.user_info() 
+# Allow retry after wait pin = int(input('Enter the correct pin:')) 
+if pin == self.pin: self.retry_count = 0 
+# Reset on successful attempt 
+return f'''Welcome to {Bank.b_name}!...
+the username is {self.name} having an account with the accno {self.accno} of age {self.age} with a balance of amount Rs {self.balance}.''' 
+else: self.retry_count += 1 
+print(f"Invalid pin. Attempt {self.retry_count} of 3.") 
+return self.user_info() 
+# Recurse to prompt again 
+@staticmethod 
+def is_prime(n): if n <= 1: 
+return False for i in range(2, int(n**0.5) + 1): 
+if n % i == 0: 
+return False return True 
+def deposit(self): print('----- Deposit amount -------') 
+if self.retry_count >= 3: 
+print("Too many wrong attempts. Please try again after some time.") time.sleep(5) 
+# Wait for 5 seconds self.retry_count = 0 
+return self.deposit() 
+pin = int(input('Enter the correct pin:')) 
+if pin == self.pin: self.retry_count = 0 
+# Reset on successful attempt 
+dep_amnt = int(input('Enter the deposit amount:')) 
+if dep_amnt > 0: 
+self.balance += dep_amnt 
+return f'The amount of Rs {dep_amnt} deposited. Current balance: Rs {self.balance}.' 
+else: return 'Please enter a valid deposit amount (greater than 0).' else: self.retry_count += 1 print(f"Invalid pin. Attempt {self.retry_count} of 3.") 
+return self.deposit() 
+# Recurse to prompt again def withdraw(self): 
+print('----- Withdraw amount -------') 
+if self.retry_count >= 3: 
+print("Too many wrong attempts. Please try again after some time.") time.sleep(5) 
+# Wait for 5 seconds 
+self.retry_count = 0 
+return self.withdraw() 
+pin = int(input('Enter the correct pin:')) 
+if pin == self.pin: 
+self.retry_count = 0 
+# Reset on successful attempt 
+with_amnt = int(input('Enter the withdraw amount:')) 
+if with_amnt <= self.balance: 
+self.balance -= with_amnt 
+return f'The amount of Rs {with_amnt} withdrawn. Remaining balance: Rs {self.balance}.' 
+else: return 'Insufficient funds.' else: self.retry_count += 1 
+print(f"Invalid pin. Attempt {self.retry_count} of 3.") 
+return self.withdraw() 
+def bal_check(self): 
+print('----- Balance check -------') 
+if self.retry_count >= 3: 
+print("Too many wrong attempts. Please try again after some time.") time.sleep(5) 
+# Wait for 5 seconds 
+self.retry_count = 0 
+return self.bal_check() 
+pin = int(input('Enter the correct pin:')) 
+if pin == self.pin: self.retry_count = 0 
+# Reset on successful attempt 
+return f"Your balance is Rs {self.balance}." 
+else: self.retry_count += 1 
+print(f"Invalid pin. Attempt {self.retry_count} of 3.") 
+return self.bal_check() 
+def ch_pin(self): 
+print('----- Change Pin -------') 
+if self.retry_count >= 3: 
+print("Too many wrong attempts. Please try again after some time.") time.sleep(5) 
+# Wait for 5 seconds self.retry_count = 0 
+return self.ch_pin() 
+pin = int(input('Enter the correct pin:')) 
+if pin == self.pin: self.retry_count = 0 
+# Reset on successful attempt 
+new_pin = int(input('Enter the new pin:')) 
+self.pin = new_pin 
+return f'Your pin has been changed successfully.' 
+else: self.retry_count += 1 
+print(f"Invalid pin. Attempt {self.retry_count} of 3.") 
+return self.ch_pin() 
+# Testing the modified code c1 = Bank('Ravi', 22, 'Sbi00013130', 1234) 
+print(c1.user_info()) 
+# Try entering wrong pin print(c1.deposit()) 
+# Try entering wrong pin print(c1.withdraw()) 
+# Try entering wrong pin print(c1.bal_check()) 
+# Try entering wrong pin print(c1.ch_pin()) 
+# Try entering wrong pin
