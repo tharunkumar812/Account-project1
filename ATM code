@@ -1,0 +1,113 @@
+# ---------------- ATM APPLICATION USING OOP ---------------- #
+
+class ATM:
+    # Class variables (shared by all objects)
+    bank_name = "SBI"
+    bank_manager = "Gowrav Kumar"
+    bank_ifsc = "SBIN0001234"
+
+    # Constructor - runs when object is created
+    def __init__(self, name, age, account_no, pin):
+        self.name = name
+        self.age = age
+        self.account_no = account_no
+        self.pin = pin
+        self.balance = 0
+        self.blocked = False   # Account status
+
+    # Method to verify user PIN
+    def check_pin(self):
+        attempts = 3
+
+        for i in range(attempts):
+            entered_pin = int(input("Enter your PIN: "))
+
+            if entered_pin == self.pin:
+                return True
+            else:
+                remaining = attempts - i - 1
+                print(f"Wrong PIN! Attempts left: {remaining}")
+
+        # Block account after 3 wrong attempts
+        self.blocked = True
+        print("Account Blocked! Contact Bank.")
+        return False
+
+    # Display user information
+    def user_info(self):
+        print("\n------ USER INFO ------")
+        if self.check_pin():
+            print("Name:", self.name)
+            print("Age:", self.age)
+            print("Account Number:", self.account_no)
+            print("Bank:", ATM.bank_name)
+
+    # Deposit money
+    def deposit(self):
+        print("\n------ DEPOSIT ------")
+        if self.check_pin():
+            amount = int(input("Enter amount to deposit: "))
+
+            if amount > 0:
+                self.balance += amount
+                print(f"₹{amount} deposited successfully.")
+                print("Current Balance:", self.balance)
+            else:
+                print("Invalid amount.")
+
+    # Check balance
+    def balance_enquiry(self):
+        print("\n------ BALANCE ENQUIRY ------")
+        if self.check_pin():
+            print("Available Balance:", self.balance)
+
+    # Withdraw money
+    def withdraw(self):
+        print("\n------ WITHDRAW ------")
+        if self.check_pin():
+            amount = int(input("Enter withdrawal amount: "))
+
+            if amount <= self.balance:
+                self.balance -= amount
+                print(f"₹{amount} withdrawn successfully.")
+                print("Remaining Balance:", self.balance)
+            else:
+                print("Insufficient Balance!")
+
+    # Main ATM menu
+    def menu(self):
+        while not self.blocked:
+            print("\n========== ATM MENU ==========")
+            print("1. User Info")
+            print("2. Deposit")
+            print("3. Balance Enquiry")
+            print("4. Withdraw")
+            print("5. Exit")
+
+            choice = input("Enter choice (1-5): ")
+
+            if choice == "1":
+                self.user_info()
+
+            elif choice == "2":
+                self.deposit()
+
+            elif choice == "3":
+                self.balance_enquiry()
+
+            elif choice == "4":
+                self.withdraw()
+
+            elif choice == "5":
+                print("Thank you for using ATM.")
+                break
+
+            else:
+                print("Invalid Choice!")
+
+
+# Creating object (ATM customer)
+customer1 = ATM("Tharun", 22, 56654531, 7777)
+
+# Start ATM menu
+customer1.menu()
